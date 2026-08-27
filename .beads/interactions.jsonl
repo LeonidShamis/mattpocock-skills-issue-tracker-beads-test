@@ -1,0 +1,1 @@
+{"id":"int-20151055419561f85e18bb6056f86273","kind":"field_change","created_at":"2026-08-27T06:18:27.398445415Z","actor":"Leonid Shamis","issue_id":"cad-df4","extra":{"field":"status","new_value":"closed","old_value":"open","reason":"Decision adopted in SPEC.md before implementation; recorded here for reference."}}

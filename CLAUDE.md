@@ -57,6 +57,20 @@ This protocol applies when ending a Beads implementation workflow. It is subordi
 - If a required sync or push is blocked, stop and report the exact command and error.
 <!-- END BEADS INTEGRATION -->
 
+## Agent skills
+
+### Issue tracker
+
+Issues are tracked in Beads (the `bd` CLI, database under `.beads/`). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five canonical roles map to identical label strings. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+single-context. See `docs/agents/domain.md`.
+
 
 ## Build & Test
 
