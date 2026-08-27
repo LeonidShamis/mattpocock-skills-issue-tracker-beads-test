@@ -31,9 +31,15 @@ export function createHabit(db: Database, name: unknown): CreateHabitResult {
       )
       .get(trimmed)!;
     return { ok: true, habit };
-  } catch {
+  } catch (error) {
     // The partial unique index on active names is the source of truth.
-    return { ok: false, error: `a habit named "${trimmed}" already exists` };
+    if (
+      error instanceof Error &&
+      error.message.includes("UNIQUE constraint failed")
+    ) {
+      return { ok: false, error: `a habit named "${trimmed}" already exists` };
+    }
+    throw error;
   }
 }
 

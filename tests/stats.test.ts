@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import {
   createHabit as createHabitVia,
   localDateDaysAgo,
+  postCheckin,
   startTestApp,
   type TestApp,
 } from "./helpers";
@@ -15,11 +16,7 @@ afterEach(() => app.cleanup());
 const createHabit = (name: string) => createHabitVia(app, name);
 
 async function checkin(id: number, date: string) {
-  await fetch(`${app.baseUrl}/api/habits/${id}/checkins`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ date }),
-  });
+  await postCheckin(app, id, { date });
 }
 
 function getStats(id: number | string) {

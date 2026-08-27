@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import {
   createHabit as createHabitVia,
   localDateDaysAgo,
+  postCheckin,
   startTestApp,
   type TestApp,
 } from "./helpers";
@@ -13,14 +14,8 @@ beforeEach(() => {
 afterEach(() => app.cleanup());
 
 const createHabit = (name: string) => createHabitVia(app, name);
-
-function checkin(id: number | string, body?: { date?: unknown }) {
-  return fetch(`${app.baseUrl}/api/habits/${id}/checkins`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-}
+const checkin = (id: number | string, body?: { date?: unknown }) =>
+  postCheckin(app, id, body);
 
 describe("POST /api/habits/:id/checkins", () => {
   test("defaults to today in server-local time", async () => {
@@ -54,6 +49,13 @@ describe("POST /api/habits/:id/checkins", () => {
       expect(res.status).toBe(400);
       expect(typeof (await res.json()).error).toBe("string");
     }
+  });
+
+  test("rejects a future date with 400", async () => {
+    const habit = await createHabit("Read");
+    const res = await checkin(habit.id, { date: localDateDaysAgo(-1) });
+    expect(res.status).toBe(400);
+    expect(typeof (await res.json()).error).toBe("string");
   });
 
   test("rejects an impossible calendar date with 400", async () => {

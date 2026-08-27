@@ -74,18 +74,21 @@ single-context. See `docs/agents/domain.md`.
 
 ## Build & Test
 
-_Add your build and test commands here_
+No install step: the app has zero runtime dependencies.
 
 ```bash
-# Example:
-# npm install
-# npm test
+bun test                          # full suite: integration over real HTTP, plus unit tests
+bun test tests/streaks.test.ts    # a single file
+bun run src/server.ts             # serve http://localhost:3000 (override with PORT)
 ```
 
 ## Architecture Overview
 
-_Add a brief overview of your project architecture_
+Cadence is a Bun full-stack habit tracker (requirements in `SPEC.md`). `src/server.ts` wires `Bun.serve` routes to the modules: `db.ts` (bun:sqlite, idempotent schema), `habits.ts` (create/list/archive), `checkins.ts` (check-in recording, stats, date utilities), and `streaks.ts` (the pure streak algorithm). The vanilla-JS frontend in `public/` is served at `/` by the same server. Tests boot the real server on ephemeral ports against temporary database files; `data/cadence.db` is the runtime database and is never touched by tests.
 
 ## Conventions & Patterns
 
-_Add your project-specific conventions here_
+- Dates are `YYYY-MM-DD` strings in server-local time; no `Date` arithmetic in storage or the streak algorithm (recorded decision: see `SPEC.md` and the closed `decision` issue in `bd`). Future dates are rejected at the API.
+- Zero runtime dependencies; TypeScript everywhere except the no-build static frontend.
+- API errors are JSON `{ "error": string }` with 400/404 status codes.
+- Tests speak real HTTP through the shared helpers in `tests/helpers.ts` (`startTestApp`, `postHabit`, `createHabit`, `postCheckin`).

@@ -1,5 +1,10 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { createHabit as createHabitVia, startTestApp, type TestApp } from "./helpers";
+import {
+  createHabit as createHabitVia,
+  postHabit,
+  startTestApp,
+  type TestApp,
+} from "./helpers";
 
 let app: TestApp;
 beforeEach(() => {
@@ -57,11 +62,7 @@ describe("POST /api/habits/:id/archive", () => {
   test("an archived habit's name can be reused by a new habit", async () => {
     const first = await createHabit("Read");
     await archive(first.id);
-    const res = await fetch(`${app.baseUrl}/api/habits`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: "Read" }),
-    });
+    const res = await postHabit(app, "Read");
     expect(res.status).toBe(201);
   });
 });

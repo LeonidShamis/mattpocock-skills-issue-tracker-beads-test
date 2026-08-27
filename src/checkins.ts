@@ -95,6 +95,11 @@ export function recordCheckin(
     day = date;
   }
 
+  // Future days would register as the "last run" and mask the live streak.
+  if (day > todayLocal()) {
+    return { ok: false, status: 400, error: "date must not be in the future" };
+  }
+
   const inserted = db
     .query<Checkin, [number, string]>(
       "INSERT INTO checkins (habit_id, date) VALUES (?, ?) ON CONFLICT DO NOTHING RETURNING *",

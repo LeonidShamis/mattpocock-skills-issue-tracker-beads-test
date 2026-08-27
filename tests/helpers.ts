@@ -24,17 +24,35 @@ export function startTestApp(): TestApp {
   };
 }
 
+/** POST /api/habits and return the raw response. */
+export function postHabit(app: TestApp, name: unknown): Promise<Response> {
+  return fetch(`${app.baseUrl}/api/habits`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name }),
+  });
+}
+
 /** Create a habit through the API and return the created row. */
 export async function createHabit(
   app: TestApp,
   name: string,
 ): Promise<{ id: number }> {
-  const res = await fetch(`${app.baseUrl}/api/habits`, {
+  const res = await postHabit(app, name);
+  return res.json();
+}
+
+/** POST a check-in through the API and return the raw response. */
+export function postCheckin(
+  app: TestApp,
+  id: number | string,
+  body?: { date?: unknown },
+): Promise<Response> {
+  return fetch(`${app.baseUrl}/api/habits/${id}/checkins`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name }),
+    body: body === undefined ? undefined : JSON.stringify(body),
   });
-  return res.json();
 }
 
 /**

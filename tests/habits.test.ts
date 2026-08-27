@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { startTestApp, type TestApp } from "./helpers";
+import { postHabit, startTestApp, type TestApp } from "./helpers";
 
 let app: TestApp;
 beforeEach(() => {
@@ -7,13 +7,7 @@ beforeEach(() => {
 });
 afterEach(() => app.cleanup());
 
-function createHabit(name: unknown) {
-  return fetch(`${app.baseUrl}/api/habits`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name }),
-  });
-}
+const createHabit = (name: unknown) => postHabit(app, name);
 
 describe("POST /api/habits", () => {
   test("creates a habit and returns it", async () => {
